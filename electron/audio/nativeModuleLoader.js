@@ -18,6 +18,10 @@ function resolveNativeModulePath() {
     }
   }
 
+  // Fallback to a JS stub in development if available
+  const devStub = path.join(process.cwd(), 'native-module', 'index.js');
+  if (existsSync(devStub)) return devStub;
+
   return null;
 }
 
